@@ -65,7 +65,7 @@ function sidebarTemplate(active) {
   return '' +
     '<div class="sidebar-top">' +
       '<button class="icon-btn" id="collapseBtn" aria-label="Hide sidebar">' + icon('panel') + '</button>' +
-      '<a class="brand" href="/" aria-label="Claude">' + STARBURST_SVG('brand-mark') + '<span>Claude</span></a>' +
+      '<a class="brand" href="' + Base('/') + '" aria-label="Claude">' + STARBURST_SVG('brand-mark') + '<span>Claude</span></a>' +
     '</div>' +
     '<nav class="sidebar-nav" aria-label="Navigation">' + items + '</nav>' +
     '<div class="recents-head">' +
@@ -75,13 +75,13 @@ function sidebarTemplate(active) {
       '<button class="icon-btn tiny" id="sortChats" aria-label="Group and sort">' + icon('sort') + '</button>' +
     '</div>' +
     '<div class="recents" id="recentsList">' + chats + '</div>' +
-    '<a class="view-all" href="/recents/">View all</a>' +
+    '<a class="view-all" href="' + Base('/recents/') + '">View all</a>' +
     '<div class="sidebar-foot">' +
       '<button class="account" id="accountBtn" type="button" aria-haspopup="menu" aria-expanded="false">' +
         '<span class="avatar" aria-hidden="true">' + escAttr((Store.prefs().name || 'You').charAt(0).toUpperCase()) + '</span>' +
         '<span class="account-name">' + escAttr(Store.prefs().name || 'You') + '</span>' +
       '</button>' +
-      '<a class="icon-btn tiny" href="/plugins/" aria-label="Get apps and extensions">' + icon('external') + '</a>' +
+      '<a class="icon-btn tiny" href="' + Base('/plugins/') + '" aria-label="Get apps and extensions">' + icon('external') + '</a>' +
     '</div>' +
     '<div class="resize-handle" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"></div>';
 }
@@ -98,7 +98,7 @@ function recentsHtml() {
   const cur = currentChatId();
   const item = (c) =>
     '<div class="recent-item' + (c.id === cur ? ' is-active' : '') + '" data-chat="' + c.id + '">' +
-      '<a class="recent" href="/new/?c=' + c.id + '" title="' + escAttr(c.title) + '">' +
+      '<a class="recent" href="' + Base('/new/?c=') + c.id + '" title="' + escAttr(c.title) + '">' +
         (c.starred ? '<svg class="recent-star" viewBox="0 0 20 20" aria-hidden="true">' + ICONS.sparkle + '</svg>' : '') +
         escAttr(c.title) + '</a>' +
       '<button class="recent-more" type="button" aria-label="Chat options" data-chat-menu="' + c.id + '">' +
@@ -175,10 +175,10 @@ function buildChrome() {
     '<div class="backdrop" id="backdrop"></div>' +
     '<div class="menu" id="accountMenu" role="menu" aria-label="Account" hidden>' +
       '<div class="menu-head"><strong>' + escAttr(Store.prefs().name || 'You') + '</strong></div>' +
-      '<a class="menu-item" role="menuitem" href="/settings/">' + icon('settings') + 'Settings</a>' +
-      '<a class="menu-item" role="menuitem" href="/pricing/">' + icon('sparkle') + 'Upgrade plan</a>' +
-      '<a class="menu-item" role="menuitem" href="/help/">' + icon('help') + 'Get help</a>' +
-      '<a class="menu-item" role="menuitem" href="/login/">' + icon('logout') + 'Log out</a>' +
+      '<a class="menu-item" role="menuitem" href="' + Base('/settings/') + '">' + icon('settings') + 'Settings</a>' +
+      '<a class="menu-item" role="menuitem" href="' + Base('/pricing/') + '">' + icon('sparkle') + 'Upgrade plan</a>' +
+      '<a class="menu-item" role="menuitem" href="' + Base('/help/') + '">' + icon('help') + 'Get help</a>' +
+      '<a class="menu-item" role="menuitem" href="' + Base('/login/') + '">' + icon('logout') + 'Log out</a>' +
     '</div>' +
     '<div class="modal" id="shellModal" role="dialog" aria-modal="true" hidden></div>' +
     '<div class="search-dialog" id="searchDialog" role="dialog" aria-modal="true" aria-label="Search" hidden>' +

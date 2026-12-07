@@ -437,7 +437,7 @@ function errorNode(title, detail) {
   wrap.innerHTML = markHtml() +
     '<div class="msg-body"><div class="msg-error"><strong>' + esc(title) + '</strong><p>' + esc(detail || '') + '</p>' +
     '<div class="msg-error-actions"><button type="button" class="btn btn-soft btn-sm" data-r="retry">Try again</button>' +
-    '<a class="btn btn-ghost btn-sm" href="/settings/">Open Settings</a></div></div></div>';
+    '<a class="btn btn-ghost btn-sm" href="' + Base('/settings/') + '">Open Settings</a></div></div></div>';
   wrap.querySelector('[data-r="retry"]').addEventListener('click', () => {
     wrap.remove();
     if (!streaming) generate();
@@ -557,7 +557,7 @@ function buildModelMenu() {
     '<div class="model-sep"></div><div class="model-group">Response style</div>' +
     STYLES.map((s) => '<button type="button" class="model-item style-item' + (prefs.style === s[0] ? ' is-selected' : '') + '" data-style="' + s[0] + '"><span><strong>' + s[1] + '</strong><em>' + s[2] + '</em></span>' +
       (prefs.style === s[0] ? ICON.check : '') + '</button>').join('') +
-    '<div class="model-sep"></div><a class="model-item model-link" href="/settings/">' + (p ? 'Add your own API in Settings' : 'Connect a model in Settings') + '</a>';
+    '<div class="model-sep"></div><a class="model-item model-link" href="' + Base('/settings/') + '">' + (p ? 'Add your own API in Settings' : 'Connect a model in Settings') + '</a>';
   modelMenu.innerHTML = html;
 }
 
