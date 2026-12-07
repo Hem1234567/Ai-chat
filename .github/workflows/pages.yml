@@ -47,7 +47,7 @@ jobs:
           API_5_FORMAT: ${{ secrets.API_5_FORMAT }}
         run: |
           mkdir _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'scripts' --exclude 'server.py' --exclude '.env*' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.gitignore' --exclude '_site' --exclude 'scripts' --exclude 'server.py' --exclude 'README.md' --exclude '.env*' ./ _site/
           touch _site/.nojekyll
           python3 scripts/make-config.py _site/config.js
       - uses: actions/configure-pages@v5
