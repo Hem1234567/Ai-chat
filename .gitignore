@@ -1,0 +1,8 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+# generated at deploy time (contains whatever you put in .env / GitHub secrets)
+config.js
+__pycache__/
+*.pyc

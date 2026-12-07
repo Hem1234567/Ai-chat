@@ -1,0 +1,58 @@
+name: Deploy to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site with config from repository secrets
+        env:
+          API_1_NAME: ${{ secrets.API_1_NAME }}
+          API_1_BASE_URL: ${{ secrets.API_1_BASE_URL }}
+          API_1_KEY: ${{ secrets.API_1_KEY }}
+          API_1_MODEL: ${{ secrets.API_1_MODEL }}
+          API_1_FORMAT: ${{ secrets.API_1_FORMAT }}
+          API_2_NAME: ${{ secrets.API_2_NAME }}
+          API_2_BASE_URL: ${{ secrets.API_2_BASE_URL }}
+          API_2_KEY: ${{ secrets.API_2_KEY }}
+          API_2_MODEL: ${{ secrets.API_2_MODEL }}
+          API_2_FORMAT: ${{ secrets.API_2_FORMAT }}
+          API_3_NAME: ${{ secrets.API_3_NAME }}
+          API_3_BASE_URL: ${{ secrets.API_3_BASE_URL }}
+          API_3_KEY: ${{ secrets.API_3_KEY }}
+          API_3_MODEL: ${{ secrets.API_3_MODEL }}
+          API_3_FORMAT: ${{ secrets.API_3_FORMAT }}
+          API_4_NAME: ${{ secrets.API_4_NAME }}
+          API_4_BASE_URL: ${{ secrets.API_4_BASE_URL }}
+          API_4_KEY: ${{ secrets.API_4_KEY }}
+          API_4_MODEL: ${{ secrets.API_4_MODEL }}
+          API_4_FORMAT: ${{ secrets.API_4_FORMAT }}
+          API_5_NAME: ${{ secrets.API_5_NAME }}
+          API_5_BASE_URL: ${{ secrets.API_5_BASE_URL }}
+          API_5_KEY: ${{ secrets.API_5_KEY }}
+          API_5_MODEL: ${{ secrets.API_5_MODEL }}
+          API_5_FORMAT: ${{ secrets.API_5_FORMAT }}
+        run: |
+          mkdir _site
+          rsync -a --exclude '.git' --exclude '.github' --exclude '_site' --exclude 'scripts' --exclude 'server.py' --exclude '.env*' ./ _site/
+          touch _site/.nojekyll
+          python3 scripts/make-config.py _site/config.js
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

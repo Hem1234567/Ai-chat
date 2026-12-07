@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects - Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shell.css?v=6">
+</head>
+<body data-page="projects">
+
+<div class="app">
+  <main class="main">
+    <header class="appbar"></header>
+
+    <div class="page">
+      <div class="page-head">
+        <h1 class="page-title">Projects</h1>
+        <div class="actions">
+          <button class="icon-btn" data-sort aria-label="Sort projects">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h10M3 8h7M3 11h4"/></svg>
+          </button>
+          <button class="icon-btn" data-view="grid" aria-label="Grid view">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.2"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.2"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.2"/></svg>
+          </button>
+          <button class="btn btn-solid" id="newProject">New project</button>
+        </div>
+      </div>
+
+      <div class="cards" id="projectGrid" hidden></div>
+
+      <div class="empty-state" id="projectsEmpty">
+        <h2>Looking to start a project?</h2>
+        <p>Upload materials, set custom instructions, and organize conversations in one space.</p>
+        <button class="btn btn-solid" id="emptyNewProject">New project</button>
+      </div>
+
+      <p class="note">Projects you create here are stored in this browser only.</p>
+    </div>
+  </main>
+</div>
+
+<script src="../store.js?v=1"></script>
+<script src="../config.js"></script>
+<script src="../shell.js?v=6"></script>
+<script src="../pages.js?v=7"></script>
+</body>
+</html>

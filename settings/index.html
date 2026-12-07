@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Settings - Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shell.css?v=6">
+</head>
+<body data-page="settings">
+
+<div class="app">
+  <main class="main">
+    <header class="appbar"></header>
+
+    <div class="page">
+      <div class="page-head">
+        <h1 class="page-title">Settings</h1>
+      </div>
+
+      <div class="settings-layout">
+        <nav class="settings-nav" aria-label="Settings sections">
+          <a href="#general">General</a>
+          <a href="#custom-api" class="is-active">Custom API</a>
+          <a href="#data">Data controls</a>
+        </nav>
+
+        <div class="settings-body">
+          <section class="set-card" id="custom-api">
+            <h2>Custom API</h2>
+            <p>Connect any OpenAI-compatible endpoint. Add as many models as you like. Pick which one answers from here or from the model menu in the chat composer.</p>
+
+            <div class="prov-head"><h3>Your models</h3><button class="btn btn-soft btn-sm" type="button" id="addProvider">+ Add model</button></div>
+            <div class="prov-list" id="providerList"></div>
+            <h3 class="prov-form-title" id="formTitle">Add a model</h3>
+            <form id="apiForm" autocomplete="off">
+              <div class="set-grid">
+                <div class="set-row">
+                  <label class="set-label" for="providerName">Provider name</label>
+                  <input class="set-input" id="providerName" type="text" placeholder="My provider">
+                </div>
+
+                <div class="set-row">
+                  <label class="set-label" for="apiFormat">API format</label>
+                  <select class="set-select" id="apiFormat">
+                    <option value="chat">OpenAI-compatible Chat Completions</option>
+                    <option value="responses">OpenAI Responses API</option>
+                  </select>
+                </div>
+
+                <div class="set-row is-wide">
+                  <label class="set-label" for="baseUrl">Base URL</label>
+                  <input class="set-input" id="baseUrl" type="url" inputmode="url" spellcheck="false"
+                         placeholder="https://your-endpoint.example/v1">
+                  <span class="set-hint">The part before <code>/chat/completions</code>. A trailing <code>/v1</code> is fine.</span>
+                </div>
+
+                <div class="set-row is-wide">
+                  <label class="set-label" for="apiKey">API key</label>
+                  <div class="set-secret">
+                    <input class="set-input" id="apiKey" type="password" spellcheck="false" placeholder="Your API key">
+                    <button class="icon-btn" id="revealKey" type="button" aria-label="Show API key" aria-pressed="false">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 10S5.5 4.8 10 4.8 17.5 10 17.5 10 14.5 15.2 10 15.2 2.5 10 2.5 10Z"/><circle cx="10" cy="10" r="2.3"/></svg>
+                    </button>
+                  </div>
+                  <span class="set-hint">Stored in this browser only, and sent to the endpoint you configure.</span>
+                </div>
+
+                <div class="set-row is-wide">
+                  <label class="set-label" for="modelName">Model</label>
+                  <div class="set-secret">
+                    <input class="set-input" id="modelName" type="text" spellcheck="false" list="modelList"
+                           placeholder="model-name">
+                    <button class="icon-btn" id="loadModels" type="button" aria-label="Load available models" title="Load available models">
+                      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 13.5A5.5 5.5 0 1 1 15.5 6.5"/><path d="M16 3.4v3.6h-3.6"/></svg>
+                    </button>
+                  </div>
+                  <datalist id="modelList"></datalist>
+                  <span class="set-hint">Exact model id your provider expects. Use the reload button to list them from <code>/models</code>.</span>
+                </div>
+              </div>
+
+              <div class="set-actions">
+                <button class="btn btn-solid btn-sm" type="submit" id="saveProvider">Save model</button>
+                <button class="btn btn-soft btn-sm" type="button" id="testProvider">Test connection</button>
+                <button class="btn btn-ghost btn-sm set-danger" type="button" id="removeProvider" hidden>Delete this model</button>
+              </div>
+
+              <p class="set-status" id="apiStatus" role="status" aria-live="polite"></p>
+
+              <div class="set-preview">
+                <span class="set-dot" id="apiDot"></span>
+                <span>Active model: <strong id="apiPreview">No model</strong></span>
+              </div>
+            </form>
+          </section>
+
+          <section class="set-card" id="general">
+            <h2>General</h2>
+            <p>How this recreation looks and who it says you are.</p>
+            <div class="set-grid">
+              <div class="set-row">
+                <label class="set-label" for="displayName">Display name</label>
+                <input class="set-input" id="displayName" type="text" placeholder="You">
+              </div>
+              <div class="set-row">
+                <label class="set-label" for="appearance">Appearance</label>
+                <select class="set-select" id="appearance">
+                  <option value="dark">Dark</option>
+                  <option value="light">Light</option>
+                  <option value="auto">Match system</option>
+                </select>
+              </div>
+            </div>
+            <div class="set-actions">
+              <button class="btn btn-soft btn-sm" type="button" id="saveGeneral">Save</button>
+            </div>
+            <p class="set-status" id="generalStatus" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="set-card" id="data">
+            <h2>Data controls</h2>
+            <p>Everything this recreation stores lives in your browser.</p>
+            <div class="set-actions">
+              <button class="btn btn-soft btn-sm" type="button" id="clearChats">Delete all chats</button>
+              <button class="btn btn-soft btn-sm" type="button" id="clearProjects">Clear projects</button>
+              <button class="btn btn-ghost btn-sm set-danger" type="button" id="clearAll">Delete local data</button>
+            </div>
+            <p class="set-status" id="dataStatus" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../store.js?v=1"></script>
+<script src="../config.js"></script>
+<script src="../shell.js?v=6"></script>
+<script src="../pages.js?v=7"></script>
+</body>
+</html>

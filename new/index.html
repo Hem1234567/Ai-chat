@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New chat - Claude</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shell.css?v=6">
+<link rel="stylesheet" href="chat.css?v=6">
+<script src="../store.js?v=1"></script>
+<script src="../config.js"></script>
+</head>
+<body data-page="new">
+
+<div class="app">
+  <main class="main">
+    <h1 class="sr-only">Claude</h1>
+    <h2 class="sr-only">New chat</h2>
+    <header class="appbar"></header>
+
+    <div class="workspace" id="workspace">
+    <div class="stage" id="stage">
+      <div class="thread" id="thread" hidden></div>
+      <button type="button" class="to-bottom" id="toBottom" aria-label="Scroll to latest message"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M5.5 11 10 15.5 14.5 11"/></svg></button>
+
+      <div class="dock" id="dock">
+        <h2 class="greeting" id="greeting">
+          <svg class="greeting-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#d97757" d="M11.376 24L10.776 23.544L10.44 22.8L10.776 21.312L11.16 19.392L11.472 17.856L11.76 15.96L11.928 15.336L11.904 15.288L11.784 15.312L10.344 17.28L8.16 20.232L6.432 22.056L6.024 22.224L5.304 21.864L5.376 21.192L5.784 20.616L8.16 17.568L9.6 15.672L10.536 14.592L10.512 14.448H10.464L4.128 18.576L3 18.72L2.496 18.264L2.568 17.52L2.808 17.28L4.704 15.96L9.432 13.32L9.504 13.08L9.432 12.96H9.192L8.4 12.912L5.712 12.84L3.384 12.744L1.104 12.624L0.528 12.504L0 11.784L0.048 11.424L0.528 11.112L1.224 11.16L2.736 11.28L5.016 11.424L6.672 11.52L9.12 11.784H9.504L9.552 11.616L9.432 11.52L9.336 11.424L6.96 9.84L4.416 8.16L3.072 7.176L2.352 6.672L1.992 6.216L1.848 5.208L2.496 4.488L3.384 4.56L3.6 4.608L4.488 5.304L6.384 6.768L8.88 8.616L9.24 8.904L9.408 8.808V8.736L9.24 8.472L7.896 6.024L6.456 3.528L5.808 2.496L5.64 1.872C5.576 1.656 5.544 1.416 5.544 1.152L6.288 0.144001L6.696 0L7.704 0.144001L8.112 0.504001L8.736 1.92L9.72 4.152L11.28 7.176L11.736 8.088L11.976 8.904L12.072 9.168H12.24V9.024L12.36 7.296L12.6 5.208L12.84 2.52L12.912 1.752L13.296 0.840001L14.04 0.360001L14.616 0.624001L15.096 1.32L15.024 1.752L14.76 3.6L14.184 6.504L13.824 8.472H14.04L14.28 8.208L15.264 6.912L16.92 4.848L17.64 4.032L18.504 3.12L19.056 2.688H20.088L20.832 3.816L20.496 4.992L19.44 6.336L18.552 7.464L17.28 9.168L16.512 10.536L16.584 10.632H16.752L19.608 10.008L21.168 9.744L22.992 9.432L23.832 9.816L23.928 10.2L23.592 11.016L21.624 11.496L19.32 11.952L15.888 12.768L15.84 12.792L15.888 12.864L17.424 13.008L18.096 13.056H19.728L22.752 13.272L23.544 13.8L24 14.424L23.928 14.928L22.704 15.528L21.072 15.144L17.232 14.232L15.936 13.92H15.744V14.016L16.848 15.096L18.84 16.896L21.36 19.224L21.48 19.8L21.168 20.28L20.832 20.232L18.624 18.552L17.76 17.808L15.84 16.2H15.72V16.368L16.152 17.016L18.504 20.544L18.624 21.624L18.456 21.96L17.832 22.176L17.184 22.056L15.792 20.136L14.376 17.952L13.224 16.008L13.104 16.104L12.408 23.352L12.096 23.712L11.376 24Z"/></svg>
+          <span id="greetingText">Moonlit chat?</span>
+        </h2>
+
+        <form class="composer" id="composer">
+          <div class="attachments" id="attachments" hidden aria-label="Attachments"></div>
+          <div class="composer-input">
+            <div class="editor" id="editor" contenteditable="true" role="textbox" aria-multiline="true"
+                 aria-label="Write your prompt to Claude" data-placeholder="How can I help you today?"></div>
+          </div>
+          <div class="composer-bar">
+            <div class="attach-wrap">
+              <button type="button" class="icon-btn" id="attachBtn" aria-label="Add files, connectors, and more" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4.5v11M4.5 10h11"/></svg>
+              </button>
+              <div class="attach-menu" id="attachMenu" role="menu" aria-label="Add content" hidden>
+                <button type="button" class="attach-item" role="menuitem" data-attach="files">
+                  <span class="attach-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.5h6l4 4v9H5z"/><path d="M11 3.5v4h4"/></svg></span>
+                  <span class="attach-text"><strong>Upload files</strong><em>Images, text, code — up to 10</em></span>
+                </button>
+                <button type="button" class="attach-item" role="menuitem" data-attach="photo">
+                  <span class="attach-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2"/><circle cx="7.5" cy="8.5" r="1.4"/><path d="m4 14 4-4 3 3 2-2 3 3"/></svg></span>
+                  <span class="attach-text"><strong>Use a photo</strong><em>Camera or image file</em></span>
+                </button>
+                <button type="button" class="attach-item" role="menuitem" data-attach="screenshot">
+                  <span class="attach-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7V4h3M16 7V4h-3M4 13v3h3M16 13v3h-3"/><rect x="7.5" y="7.5" width="5" height="5" rx="1"/></svg></span>
+                  <span class="attach-text"><strong>Take a screenshot</strong><em>Capture a window or screen</em></span>
+                </button>
+                <button type="button" class="attach-item" role="menuitem" data-attach="project">
+                  <span class="attach-ico"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5A2 2 0 0 1 5 4.5h3l1.6 2H15a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                  <span class="attach-text"><strong>Add from a project</strong><em>Open your projects</em></span>
+                </button>
+              </div>
+              <input type="file" id="fileInput" multiple hidden
+                     accept="image/*,.txt,.md,.markdown,.json,.csv,.js,.jsx,.ts,.tsx,.py,.rb,.go,.rs,.java,.c,.cpp,.cs,.php,.sh,.yml,.yaml,.toml,.sql,.html,.css,.scss,.log">
+              <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+            </div>
+
+            <div class="segmented" role="radiogroup" aria-label="Surface">
+              <button type="button" class="seg is-active" role="radio" aria-checked="true" data-surface="Chat">
+                <svg class="seg-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H8l-4 3z"/></svg>
+                <span class="seg-label">Chat</span>
+              </button>
+              <button type="button" class="seg" role="radio" aria-checked="false" data-surface="Cowork">
+                <svg class="seg-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 11.7 7l4.1.4-3.1 2.7.9 4-3.6-2.1-3.6 2.1.9-4L4.2 7.4 8.3 7z"/></svg>
+                <span class="seg-label">Cowork</span>
+              </button>
+            </div>
+
+            <div class="spacer"></div>
+
+            <button type="button" class="model-btn" id="modelBtn" aria-haspopup="listbox" aria-expanded="false">
+              <span class="model-dot" id="modelDot" aria-hidden="true"></span>
+              <span class="model-name" id="modelName">No model</span>
+              <span class="model-effort" id="modelEffort"></span>
+              <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 8l3-3.5"/></svg>
+            </button>
+
+            <button type="button" class="icon-btn" id="micBtn" aria-label="Microphone">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7.5" y="3" width="5" height="8" rx="2.5"/><path d="M5 9.5a5 5 0 0 0 10 0M10 14.5V17"/></svg>
+            </button>
+
+            <button type="submit" class="send" id="sendBtn" aria-label="Send message" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9"/></svg>
+            </button>
+          </div>
+
+          <div class="model-menu" id="modelMenu" role="listbox" aria-label="Model" hidden></div>
+        </form>
+
+        <div class="chips" id="chips">
+          <button type="button" class="chip" data-prompt="Write a short story about a lighthouse keeper.">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16.5c1-3 .6-5.5 1.6-8C6.6 5.8 8 4 10.2 3.5c-.6 2 .3 3.4 1.7 4.6 1.6 1.3 2.6 2.6 2.6 4.4 0 2.2-1.8 4-4 4z"/></svg>
+            Write
+          </button>
+          <button type="button" class="chip" data-prompt="Explain how transformers work, in simple terms.">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5 10 3l7 3.5-7 3.5z"/><path d="M3 10.5 10 14l7-3.5M3 14 10 17.5 17 14"/></svg>
+            Learn
+          </button>
+          <button type="button" class="chip" data-prompt="Help me debug a Python function that returns None.">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 6.5-3.5 3.5 3.5 3.5M12.5 6.5 16 10l-3.5 3.5"/></svg>
+            Code
+          </button>
+          <button type="button" class="chip" data-prompt="Plan a three-day trip to Kyoto on a budget.">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 2"/></svg>
+            Life stuff
+          </button>
+          <button type="button" class="chip" data-prompt="Surprise me with something useful to think about today.">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.2 11.7 7l4.1.4-3.1 2.7.9 4-3.6-2.1-3.6 2.1.9-4L4.2 7.4 8.3 7z"/></svg>
+            Claude&rsquo;s choice
+          </button>
+        </div>
+
+        <p class="dock-note" id="dockNote">Claude can make mistakes. Please double-check responses.</p>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel" aria-label="Artifact" hidden>
+      <header class="panel-head">
+        <div class="panel-titles">
+          <strong id="panelTitle">Artifact</strong>
+          <span id="panelKind" class="panel-kind"></span>
+        </div>
+        <select class="panel-version" id="panelVersion" aria-label="Version" hidden></select>
+        <div class="panel-tabs" role="tablist" aria-label="View">
+          <button type="button" class="panel-tab is-active" role="tab" data-tab="preview" aria-selected="true">Preview</button>
+          <button type="button" class="panel-tab" role="tab" data-tab="code" aria-selected="false">Code</button>
+        </div>
+        <div class="panel-tools">
+          <button type="button" class="panel-btn" id="panelCopy" aria-label="Copy"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="8.5" height="8.5" rx="1.6"/><path d="M12.5 7V5.6A1.6 1.6 0 0 0 10.9 4H5.6A1.6 1.6 0 0 0 4 5.6v5.3A1.6 1.6 0 0 0 5.6 12.5H7"/></svg><span>Copy</span></button>
+          <button type="button" class="icon-btn" id="panelDownload" aria-label="Download file" title="Download"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5v9M6.5 9.5 10 13l3.5-3.5M4 16h12"/></svg></button>
+          <button type="button" class="icon-btn" id="panelReload" aria-label="Reload preview" title="Reload preview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.8-4.1"/><path d="M4.2 3.6v3.6h3.6"/></svg></button>
+          <button type="button" class="icon-btn" id="panelFull" aria-label="Toggle full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4"/></svg></button>
+          <div class="panel-more-wrap">
+            <button type="button" class="icon-btn" id="panelMore" aria-label="More" aria-haspopup="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="1" fill="currentColor"/><circle cx="10" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/></svg></button>
+            <div class="panel-menu" id="panelMenu" role="menu" hidden>
+              <button type="button" class="menu-item" role="menuitem" data-pm="tab">Open in new tab</button>
+              <button type="button" class="menu-item" role="menuitem" data-pm="print">Print / save as PDF</button>
+              <button type="button" class="menu-item" role="menuitem" data-pm="zip">Download all files (.zip)</button>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="panelClose" aria-label="Close panel" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg></button>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div class="panel-pane" id="panelPreview"><iframe id="panelFrame" title="Artifact preview" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-pointer-lock"></iframe></div>
+        <div class="panel-pane" id="panelCode" hidden>
+          <div class="code-scroll" id="panelCodeBody"><pre class="code-nums" id="panelNums" aria-hidden="true"></pre><pre class="code-pre"><code id="panelCodeText"></code></pre></div>
+        </div>
+      </div>
+    </aside>
+    </div>
+    <div class="drop-overlay" id="dropOverlay" aria-hidden="true"><div><svg viewBox="0 0 20 20"><path d="M10 14V4M6 8l4-4 4 4M4 16h12"/></svg><strong>Drop files here</strong><span>Images, text and code files</span></div></div>
+  </main>
+</div>
+
+<script src="../shell.js?v=6"></script>
+<script src="../markdown.js?v=3"></script>
+<script src="../artifacts.js?v=1"></script>
+<script src="chat.js?v=6"></script>
+</body>
+</html>
